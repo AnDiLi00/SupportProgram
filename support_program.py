@@ -52,25 +52,12 @@ class Main(MainWindow, StateMachine):
             return
         if self.state == State.IDLE:
             return
-        if IS_WINDOWS and any(keyboard.is_pressed(m) for m in ("ctrl", "alt", "shift")):
-            QTimer.singleShot(Settings.PRESS_RETRY_MS, lambda: self.pressKey(key))
-            return
-        duration = self.randomMs(self.settings.pressed_duration_min, self.settings.pressed_duration_max)
-        self.appendLog(f"press key: {key} ({duration} ms)")
         if IS_WINDOWS:
             try:
-                keyboard.press(key)
+                keyboard.press_and_release(key)
             except Exception as e:
                 self.appendLog(f"press key: could not press key '{key}': {e}")
                 return
-            # always release, even if stopped in the meantime, so the key is never stuck
-            QTimer.singleShot(duration, lambda: self.releaseKey(key))
-
-    def releaseKey(self, key: str):
-        try:
-            keyboard.release(key)
-        except Exception as e:
-            self.appendLog(f"press key: could not release key '{key}': {e}")
 
     # from MainWindow
     def onStartKey(self):
