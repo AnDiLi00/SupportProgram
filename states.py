@@ -79,7 +79,7 @@ class StateMachine:
                 self.timer1.stop()
                 self.timer2.stop()
             case State.CHECK_FISHING_LURE:
-                if not self.lure:
+                if s.use_lure and not self.lure:
                     self.setState(State.APPLY_FISHING_LURE)
                 else:
                     self.setState(State.CAST_FISHING_POLE)

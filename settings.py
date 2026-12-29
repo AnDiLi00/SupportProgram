@@ -20,6 +20,8 @@ class Settings:
     THRESHOLD_MAX = 100
     THRESHOLD_STEP = 1
 
+    USE_LURE_DEFAULT = True
+
     WAIT_LURE_DURATION_MIN_DEFAULT = 600000
     WAIT_LURE_DURATION_MAX_DEFAULT = 600000
     WAIT_LURE_DURATION_MIN = 540000
@@ -60,6 +62,7 @@ class Settings:
     key_fishing: str = KEY_FISHING_DEFAULT
     key_start: str = KEY_START_DEFAULT
     volume_threshold: int = THRESHOLD_DEFAULT
+    use_lure: bool = USE_LURE_DEFAULT
     wait_lure_duration_min: int = WAIT_LURE_DURATION_MIN_DEFAULT
     wait_lure_duration_max: int = WAIT_LURE_DURATION_MAX_DEFAULT
     wait_lure_min: int = WAIT_LURE_MIN_DEFAULT
