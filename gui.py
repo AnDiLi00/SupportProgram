@@ -328,14 +328,12 @@ class MainWindow(QWidget):
         self.btn_refresh.setEnabled(enabled)
         self.threshold_slider.setEnabled(enabled)
         self.threshold_spin.setEnabled(enabled)
-        self.key_lure.setEnabled(enabled)
-        self.key_lure_btn.setEnabled(enabled)
         self.key_fishing.setEnabled(enabled)
         self.key_fishing_btn.setEnabled(enabled)
         self.key_start.setEnabled(enabled)
         self.key_start_btn.setEnabled(enabled)
         self.use_lure.setEnabled(enabled)
-        self.setLureTimingEnabled(enabled and self.use_lure.isChecked())
+        self.setLureEnabled(enabled and self.use_lure.isChecked())
         self.fishing_duration_min.setEnabled(enabled)
         self.fishing_duration_max.setEnabled(enabled)
         self.fishing_min.setEnabled(enabled)
@@ -347,14 +345,16 @@ class MainWindow(QWidget):
         if change_start:
             self.btn_start.setEnabled(enabled)
 
-    def setLureTimingEnabled(self, enabled: bool):
+    def setLureEnabled(self, enabled: bool):
+        self.key_lure.setEnabled(enabled)
+        self.key_lure_btn.setEnabled(enabled)
         self.lure_duration_min.setEnabled(enabled)
         self.lure_duration_max.setEnabled(enabled)
         self.lure_cast_min.setEnabled(enabled)
         self.lure_cast_max.setEnabled(enabled)
 
     def onUseLureChange(self, checked: bool):
-        self.setLureTimingEnabled(checked)
+        self.setLureEnabled(checked)
 
     def captureKey(self, target: str):
         match target:
