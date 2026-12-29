@@ -101,9 +101,9 @@ class StateMachine:
             case State.WAIT_FOR_FISH:
                 pass
             case State.WAIT_FOR_DELAY:
-                self.timer2.stop()
                 self.timer1.stop()
                 self.timer1.start(self.randomMs(s.wait_delay_min, s.wait_delay_max))
+                self.timer2.stop()
             case State.REEL_FISH_IN:
                 self.setState(State.WAIT_FOR_REEL)
             case State.WAIT_FOR_REEL:
@@ -124,7 +124,9 @@ class StateMachine:
 
     def onTimer2(self):
         if self.state in (State.WAIT_FOR_POLE, State.WAIT_FOR_FISH):
-            self.setState(State.WAIT_FOR_DELAY)
+            self.timer1.stop()
+            self.timer2.stop()
+            self.setState(State.CHECK_FISHING_LURE)
 
     def onTimerLure(self):
         self.lure = False
